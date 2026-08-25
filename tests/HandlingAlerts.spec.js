@@ -1,6 +1,6 @@
 import {test, expect} from  '@playwright/test'
 //Register a dialog handler prior to the event that triggers the dialog
-test('Dialog_alert tests', async({page})=>{
+test('Dialog_alert @CICD tests', async({page})=>{
     await page.goto("https://testautomationpractice.blogspot.com/")
     page.on('dialog', async dialog=>{
         await expect(dialog.type()).toContain('alert')
@@ -10,7 +10,7 @@ test('Dialog_alert tests', async({page})=>{
     await page.locator('#alertBtn').click()
 })
 
-test('Dialog_ConfirmationBox test', async({page})=>{
+test('Dialog_ConfirmationBox @CICD test', async({page})=>{
     await page.goto("https://testautomationpractice.blogspot.com/")
     page.on('dialog', async dialog=>{
         await expect(dialog.type()).toContain('confirm')
@@ -24,7 +24,7 @@ test('Dialog_ConfirmationBox test', async({page})=>{
 })
 
 
-test('Dialog_Prompt test', async({page})=>{
+test('Dialog_Prompt @CICD test', async({page})=>{
     await page.goto("https://testautomationpractice.blogspot.com/")
     page.on('dialog', async dialog=>{
         expect(dialog.type()).toContain('prompt')
